@@ -1,23 +1,10 @@
-name: Pytest
-
-on:
-  push:
-  pull_request:
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.x'
-
-      - name: Install dependencies
-        run: pip install pytest
-
-      - name: Run tests
-        run: PYTHONPATH=. pytest
+def longest_positive_streak(nums):
+    max_streak = 0
+    curr_streak = 0
+    for n in nums:
+        if n > 0:
+            curr_streak += 1
+            max_streak = max(max_streak, curr_streak)
+        else:
+            curr_streak = 0
+    return max_streak
